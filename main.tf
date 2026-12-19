@@ -9,7 +9,7 @@ module "role" {
   source = "git::https://github.com/PlatformStackPulse/tf-atom-iam-role-aws.git?ref=c6bc7003dc846b588c7334180f80217a3bad08f1"
 
   context               = module.this.context
-  assume_role_policy    = var.assume_role_policy
+  assume_role_policy    = local.trust_policy
   description           = var.role_description
   path                  = var.role_path
   max_session_duration  = var.max_session_duration
@@ -23,7 +23,7 @@ module "policy" {
   context     = module.this.context
   description = var.policy_description
   path        = var.policy_path
-  policy      = var.policy
+  policy      = local.permissions_policy
 }
 
 # --- Attach Policy to Role ---
@@ -40,7 +40,7 @@ module "attachment" {
 # --- Instance Profile (optional, for EC2) ---
 module "instance_profile" {
   source = "git::https://github.com/PlatformStackPulse/tf-atom-iam-instance-profile-aws.git?ref=9194be06a01e7a064ec24c87956d59cab42719f8"
-  count  = var.create_instance_profile ? 1 : 0
+  count  = local.with_instance_profile ? 1 : 0
 
   context   = module.this.context
   role_name = module.role.role_name

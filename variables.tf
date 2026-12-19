@@ -5,9 +5,10 @@
 variable "assume_role_policy" {
   description = "JSON-encoded assume role (trust) policy document"
   type        = string
+  default     = null
 
   validation {
-    condition     = can(jsondecode(var.assume_role_policy))
+    condition     = var.assume_role_policy == null || can(jsondecode(var.assume_role_policy))
     error_message = "assume_role_policy must be valid JSON."
   }
 }
@@ -15,9 +16,10 @@ variable "assume_role_policy" {
 variable "policy" {
   description = "JSON-encoded IAM permissions policy document"
   type        = string
+  default     = null
 
   validation {
-    condition     = can(jsondecode(var.policy))
+    condition     = var.policy == null || can(jsondecode(var.policy))
     error_message = "policy must be valid JSON."
   }
 }
