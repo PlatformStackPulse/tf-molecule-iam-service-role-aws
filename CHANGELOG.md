@@ -1,6 +1,22 @@
 # Changelog
 
 
+<a name="v1.2.1-fix-release-tag-references.11"></a>
+## [v1.2.1-fix-release-tag-references.11](https://github.com/PlatformStackPulse/Terraform-module-base-template/compare/v1.2.0...v1.2.1-fix-release-tag-references.11) (2026-12-27)
+
+### Bug Fixes
+
+- pin atoms to release tags ([ac7702c](https://github.com/PlatformStackPulse/Terraform-module-base-template/commit/ac7702ce73e080440556b0fa15c799c67812d34f))
+
+
+<a name="v1.2.0"></a>
+## [v1.2.0](https://github.com/PlatformStackPulse/Terraform-module-base-template/compare/v1.1.1-feat-role-definition-tests.8...v1.2.0) (2026-12-27)
+
+### Documentation
+
+- **changelog:** update CHANGELOG.md [skip ci] ([011b102](https://github.com/PlatformStackPulse/Terraform-module-base-template/commit/011b102f23b07ac27c5920680f64f41b7f321392))
+
+
 <a name="v1.1.1-feat-role-definition-tests.8"></a>
 ## [v1.1.1-feat-role-definition-tests.8](https://github.com/PlatformStackPulse/Terraform-module-base-template/compare/v1.1.0...v1.1.1-feat-role-definition-tests.8) (2026-12-27)
 
