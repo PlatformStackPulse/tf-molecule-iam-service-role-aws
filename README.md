@@ -38,7 +38,7 @@ Describe the role with `definition`, and the module writes both policies. Set ex
 
 ```hcl
 module "release_reader" {
-  source = "git::https://github.com/PlatformStackPulse/tf-molecule-iam-service-role-aws.git?ref=<commit>"
+  source = "git::https://github.com/PlatformStackPulse/tf-molecule-iam-service-role-aws.git?ref=v1.2.1"
 
   namespace   = "psp"
   environment = "dev"
@@ -63,7 +63,7 @@ Alternatively, supply both policy documents yourself:
 
 ```hcl
 module "lambda_role" {
-  source = "git::https://github.com/PlatformStackPulse/tf-molecule-iam-service-role-aws.git?ref=v1.0.0"
+  source = "git::https://github.com/PlatformStackPulse/tf-molecule-iam-service-role-aws.git?ref=v1.2.1"
 
   namespace   = "psp"
   environment = "prod"
@@ -93,7 +93,7 @@ module "lambda_role" {
 
 ```hcl
 module "ec2_role" {
-  source = "git::https://github.com/PlatformStackPulse/tf-molecule-iam-service-role-aws.git?ref=v1.0.0"
+  source = "git::https://github.com/PlatformStackPulse/tf-molecule-iam-service-role-aws.git?ref=v1.2.1"
 
   namespace   = "psp"
   environment = "prod"
@@ -137,10 +137,10 @@ No providers.
 
 | Name | Source | Version |
 |------|--------|---------|
-| <a name="module_attachment"></a> [attachment](#module\_attachment) | git::https://github.com/PlatformStackPulse/tf-atom-iam-role-policy-attachment-aws.git | c6719afbd6067eee7db36aaa5acc581d108bf413 |
-| <a name="module_instance_profile"></a> [instance\_profile](#module\_instance\_profile) | git::https://github.com/PlatformStackPulse/tf-atom-iam-instance-profile-aws.git | 9194be06a01e7a064ec24c87956d59cab42719f8 |
-| <a name="module_policy"></a> [policy](#module\_policy) | git::https://github.com/PlatformStackPulse/tf-atom-iam-policy-aws.git | 014a418a1640910503e888ee6fa75b0a61a5e656 |
-| <a name="module_role"></a> [role](#module\_role) | git::https://github.com/PlatformStackPulse/tf-atom-iam-role-aws.git | c6bc7003dc846b588c7334180f80217a3bad08f1 |
+| <a name="module_attachment"></a> [attachment](#module\_attachment) | git::https://github.com/PlatformStackPulse/tf-atom-iam-role-policy-attachment-aws.git | v1.1.0 |
+| <a name="module_instance_profile"></a> [instance\_profile](#module\_instance\_profile) | git::https://github.com/PlatformStackPulse/tf-atom-iam-instance-profile-aws.git | v1.1.0 |
+| <a name="module_policy"></a> [policy](#module\_policy) | git::https://github.com/PlatformStackPulse/tf-atom-iam-policy-aws.git | v1.1.0 |
+| <a name="module_role"></a> [role](#module\_role) | git::https://github.com/PlatformStackPulse/tf-atom-iam-role-aws.git | v1.1.0 |
 | <a name="module_this"></a> [this](#module\_this) | git::https://github.com/PlatformStackPulse/tf-label.git | v1.0.0 |
 
 ### Resources
