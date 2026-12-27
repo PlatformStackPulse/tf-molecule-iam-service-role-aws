@@ -34,6 +34,33 @@ A cell can pass one decoded YAML role as `definition`. Choose one of `service`, 
 
 ## Usage
 
+Describe the role with `definition`, and the module writes both policies. Set exactly one trust source: `service`, `oidc`, `saml` or `principals`. OIDC and SAML roles also need `federation_account_id`.
+
+```hcl
+module "release_reader" {
+  source = "git::https://github.com/PlatformStackPulse/tf-molecule-iam-service-role-aws.git?ref=<commit>"
+
+  namespace   = "psp"
+  environment = "dev"
+  name        = "release-reader"
+
+  federation_account_id = "111111111111"
+  definition = {
+    oidc = {
+      issuer   = "token.actions.githubusercontent.com"
+      audience = "sts.amazonaws.com"
+      subjects = ["repo:example-org/releases:ref:refs/heads/main"]
+    }
+    grants = [{
+      actions   = ["s3:GetObject"]
+      resources = ["arn:aws:s3:::example-release-manifests/published/*"]
+    }]
+  }
+}
+```
+
+Alternatively, supply both policy documents yourself:
+
 ```hcl
 module "lambda_role" {
   source = "git::https://github.com/PlatformStackPulse/tf-molecule-iam-service-role-aws.git?ref=v1.0.0"
@@ -98,7 +125,7 @@ module "ec2_role" {
 ### Requirements
 
 | Name | Version |
-| ---- | ------- |
+|------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.11.3 |
 | <a name="requirement_aws"></a> [aws](#requirement\_aws) | >= 5.0.0 |
 
@@ -109,7 +136,7 @@ No providers.
 ### Modules
 
 | Name | Source | Version |
-| ---- | ------ | ------- |
+|------|--------|---------|
 | <a name="module_attachment"></a> [attachment](#module\_attachment) | git::https://github.com/PlatformStackPulse/tf-atom-iam-role-policy-attachment-aws.git | c6719afbd6067eee7db36aaa5acc581d108bf413 |
 | <a name="module_instance_profile"></a> [instance\_profile](#module\_instance\_profile) | git::https://github.com/PlatformStackPulse/tf-atom-iam-instance-profile-aws.git | 9194be06a01e7a064ec24c87956d59cab42719f8 |
 | <a name="module_policy"></a> [policy](#module\_policy) | git::https://github.com/PlatformStackPulse/tf-atom-iam-policy-aws.git | 014a418a1640910503e888ee6fa75b0a61a5e656 |
@@ -123,7 +150,7 @@ No resources.
 ### Inputs
 
 | Name | Description | Type | Default | Required |
-| ---- | ----------- | ---- | ------- | :------: |
+|------|-------------|------|---------|:--------:|
 | <a name="input_assume_role_policy"></a> [assume\_role\_policy](#input\_assume\_role\_policy) | JSON-encoded assume role (trust) policy document | `string` | `null` | no |
 | <a name="input_attributes"></a> [attributes](#input\_attributes) | ID element. Additional attributes (e.g. `workers` or `cluster`) to add to `id`,<br/>in the order they appear in the list. New attributes are appended to the<br/>end of the list. The elements of the list are joined by the `delimiter`<br/>and treated as a single ID element. | `list(string)` | `[]` | no |
 | <a name="input_context"></a> [context](#input\_context) | Single object for setting entire context at once.<br/>See description of individual variables for details.<br/>Leave string and numeric variables as `null` to use default value.<br/>Individual variable settings (non-null) override settings in context object,<br/>except for attributes and tags, which are merged. | <pre>object({<br/>    enabled             = optional(bool, true)<br/>    namespace           = optional(string, null)<br/>    tenant              = optional(string, null)<br/>    environment         = optional(string, null)<br/>    stage               = optional(string, null)<br/>    name                = optional(string, null)<br/>    delimiter           = optional(string, null)<br/>    attributes          = optional(list(string), [])<br/>    tags                = optional(map(string), {})<br/>    label_order         = optional(list(string), null)<br/>    regex_replace_chars = optional(string, null)<br/>    id_length_limit     = optional(number, null)<br/>    label_key_case      = optional(string, null)<br/>    label_value_case    = optional(string, null)<br/>    labels_as_tags      = optional(set(string), null)<br/>    descriptor_formats = optional(map(object({<br/>      format = string<br/>      labels = list(string)<br/>    })), {})<br/>  })</pre> | `{}` | no |
@@ -156,7 +183,7 @@ No resources.
 ### Outputs
 
 | Name | Description |
-| ---- | ----------- |
+|------|-------------|
 | <a name="output_enabled"></a> [enabled](#output\_enabled) | Whether the module is enabled |
 | <a name="output_instance_profile_arn"></a> [instance\_profile\_arn](#output\_instance\_profile\_arn) | ARN of the instance profile (null if not created) |
 | <a name="output_instance_profile_name"></a> [instance\_profile\_name](#output\_instance\_profile\_name) | Name of the instance profile (null if not created) |
@@ -172,8 +199,9 @@ No resources.
 This module ships a `terraform test` suite under `tests/`:
 
 - **Unit tests** (`tests/unit/`) — run against a **mock AWS provider**, so no real
-  AWS calls are made and no credentials are required. They assert plan-known values
-  (the `enabled` flag and the nullability of the optional instance-profile outputs);
+  AWS calls are made and no credentials are required. They assert plan-known values:
+  the policies written from `definition`, its validation rules, the `enabled` flag and
+  the nullability of the optional instance-profile outputs;
   computed ARNs/IDs are intentionally not asserted because they are unknown under a
   mock provider.
 - **Integration tests** (`tests/integration/`) — run against a **real AWS provider**
