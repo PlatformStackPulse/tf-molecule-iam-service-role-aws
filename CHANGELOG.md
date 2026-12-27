@@ -1,6 +1,18 @@
 # Changelog
 
 
+<a name="v1.1.1-feat-role-definition-tests.8"></a>
+## [v1.1.1-feat-role-definition-tests.8](https://github.com/PlatformStackPulse/Terraform-module-base-template/compare/v1.1.0...v1.1.1-feat-role-definition-tests.8) (2026-12-27)
+
+### Documentation
+
+- **changelog:** update CHANGELOG.md [skip ci] ([abaf1d6](https://github.com/PlatformStackPulse/Terraform-module-base-template/commit/abaf1d6e9f1617bb09bf19e463ddc4867ad6f3bc))
+
+### Features
+
+- test and document the role definition input ([3c95827](https://github.com/PlatformStackPulse/Terraform-module-base-template/commit/3c9582712df84799a877861277c39e30a31a70e8))
+
+
 <a name="v1.1.0"></a>
 ## [v1.1.0](https://github.com/PlatformStackPulse/Terraform-module-base-template/compare/v1.0.1-feat-implement-molecule.4...v1.1.0) (2026-05-27)
 
